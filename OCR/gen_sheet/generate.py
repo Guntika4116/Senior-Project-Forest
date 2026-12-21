@@ -159,7 +159,7 @@ def build_html(tpl: dict, marker_uri: str, mw: int, mh: int) -> str:
 
         tables_html.append(
             f'<div class="section-label" style="left:{xm(tx)}; top:{ym(ty - 42)};">'
-            f'ตอนที่ 2: ข้อสอบอัตนัย (เขียนตัวบรรจงให้ชัดเจนภายในช่อง)</div>'
+            f'ตอนที่ 2: ข้อสอบเติมคำ</div>'
             f'<table class="ocr-table" data-block="{html.escape(name)}" '
             f'style="left:{xm(tx)}; top:{ym(ty)}; width:{xm(tw)}; height:{ym(th)};">'
             f"<colgroup>{colgroup}</colgroup>"
@@ -364,8 +364,6 @@ def build_html(tpl: dict, marker_uri: str, mw: int, mh: int) -> str:
     </div>
 
     {"".join(tables_html)}
-
-    <div class="footer-note">สำหรับเจ้าหน้าที่: พิมพ์ขนาด A4 (Scale 100% / ไม่ย่อขยาย) เพื่อให้มาร์กเกอร์ตรงพิกัด</div>
   </div>
 </body>
 </html>
