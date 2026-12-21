@@ -1,0 +1,147 @@
+{
+  "templateType": "OCR_SUBJECTIVE",
+  "pageDimensions": [
+    1240,
+    1754
+  ],
+  "bubbleDimensions": [
+    25,
+    25
+  ],
+  "customLabels": {
+    "Roll": [
+      "roll1",
+      "roll2",
+      "roll3",
+      "roll4",
+      "roll5",
+      "roll6"
+    ]
+  },
+  "fieldBlocks": {
+    "Roll1": {
+      "fieldType": "QTYPE_INT",
+      "origin": [
+        140,
+        320
+      ],
+      "fieldLabels": [
+        "roll1"
+      ],
+      "bubblesGap": 42,
+      "labelsGap": 0,
+      "direction": "vertical"
+    },
+    "Roll2": {
+      "fieldType": "QTYPE_INT",
+      "origin": [
+        185,
+        320
+      ],
+      "fieldLabels": [
+        "roll2"
+      ],
+      "bubblesGap": 42,
+      "labelsGap": 0,
+      "direction": "vertical"
+    },
+    "Roll3": {
+      "fieldType": "QTYPE_INT",
+      "origin": [
+        225,
+        320
+      ],
+      "fieldLabels": [
+        "roll3"
+      ],
+      "bubblesGap": 42,
+      "labelsGap": 0,
+      "direction": "vertical"
+    },
+    "Roll4": {
+      "fieldType": "QTYPE_INT",
+      "origin": [
+        270,
+        320
+      ],
+      "fieldLabels": [
+        "roll4"
+      ],
+      "bubblesGap": 42,
+      "labelsGap": 0,
+      "direction": "vertical"
+    },
+    "Roll5": {
+      "fieldType": "QTYPE_INT",
+      "origin": [
+        312,
+        320
+      ],
+      "fieldLabels": [
+        "roll5"
+      ],
+      "bubblesGap": 42,
+      "labelsGap": 0,
+      "direction": "vertical"
+    },
+    "Roll6": {
+      "fieldType": "QTYPE_INT",
+      "origin": [
+        354,
+        320
+      ],
+      "fieldLabels": [
+        "roll6"
+      ],
+      "bubblesGap": 42,
+      "labelsGap": 0,
+      "direction": "vertical"
+    }
+  },
+  "ocrBlocks": {
+    "SubjectiveTable_1": {
+      "blockType": "TABLE",
+      "origin": [
+        110,
+        840
+      ],
+      "size": [
+        1020,
+        780
+      ],
+      "expectedItems": 10,
+      "columns": [
+        "no",
+        "code",
+        "answer"
+      ],
+      "descriptions": [
+        "ข้อที่",
+        "รหัสพรรณไม้",
+        "ชื่อไม้ภาษาอังกฤษ"
+      ]
+    }
+  },
+  "preProcessors": [
+    {
+      "name": "CropOnMarkers",
+      "options": {
+        "relativePath": "marker.jpg",
+        "sheetToMarkerWidthRatio": 25
+      }
+    }
+  ],
+  "outputColumns": [
+    "Roll",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s10"
+  ]
+}

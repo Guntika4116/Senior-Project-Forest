@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>กระดาษคำตอบข้อสอบอัตนัย (อบรมการจำแนกพรรณไม้)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #e5e7eb;
+    font-family: "Sarabun", "TH Sarabun New", "Leelawadee UI", "Tahoma", sans-serif;
+    color: #111827;
+  }
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  @media print {
+    html, body { background: #ffffff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  .marker {
+    position: absolute;
+    display: block;
+    object-fit: contain;
+  }
+  .header-box {
+    position: absolute;
+    left: 18.629mm;
+    top: 17.779mm;
+    width: 172.742mm;
+    height: 18.626mm;
+    border-bottom: 1.5pt solid #111827;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .header-box h1 {
+    margin: 0;
+    font-size: 16pt;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .header-box p {
+    margin: 2px 0 0;
+    font-size: 12pt;
+    color: #374151;
+  }
+  .panel-box {
+    position: absolute;
+    border: 0.9pt solid #6b7280;
+    border-radius: 2mm;
+    padding: 2mm 3mm;
+  }
+  .panel-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: #1f2937;
+  }
+  .roll-write {
+    position: absolute;
+    border: 0.8pt solid #4b5563;
+  }
+  .bubble {
+    position: absolute;
+    border: 0.9pt solid #374151;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7pt;
+    color: #6b7280;
+    line-height: 1;
+  }
+  .info-box {
+    position: absolute;
+    left: 72.823mm;
+    top: 39.792mm;
+    width: 118.548mm;
+    height: 86.018mm;
+    border: 0.9pt solid #6b7280;
+    border-radius: 2mm;
+    padding: 5mm 6mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .field-line {
+    font-size: 11.5pt;
+    margin-bottom: 5mm;
+    line-height: 1.8;
+  }
+  .dotted {
+    display: inline-block;
+    border-bottom: 0.8pt dotted #4b5563;
+    height: 1em;
+    vertical-align: baseline;
+  }
+  .instructions {
+    border-top: 0.7pt solid #d1d5db;
+    padding-top: 3.5mm;
+  }
+  .instructions h2 {
+    margin: 0 0 2mm;
+    font-size: 11pt;
+    font-weight: 700;
+  }
+  .instructions ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 9.8pt;
+    line-height: 1.55;
+    color: #374151;
+  }
+  .section-label {
+    position: absolute;
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .ocr-table {
+    position: absolute;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .ocr-table th {
+    border: 0.9pt solid #6b7280;
+    background: #f3f4f6;
+    font-size: 11.5pt;
+    font-weight: 700;
+    padding: 0;
+  }
+  .ocr-table td {
+    /* ใช้เส้นสีเทาอ่อน เพื่อกัน Typhoon OCR อ่านเส้นตารางติดเป็นตัว I, 1 หรือ L */
+    border: 0.8pt solid #9ca3af;
+    padding: 0;
+    vertical-align: middle;
+  }
+  .ocr-table td.qno {
+    text-align: center;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #1f2937;
+  }
+  .footer-note {
+    position: absolute;
+    left: 18.629mm;
+    top: 276.850mm;
+    width: 172.742mm;
+    text-align: center;
+    font-size: 8.5pt;
+    color: #6b7280;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCAAyADIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD79/4Lnf8ABc7/AIcuf8Ku/wCMXf8AhZX/AAsr+2/+Z2/sb+zv7P8AsH/Tlc+d5n27/Y2+V/Fu+X4A/wCI5z/rF1/5mz/7y0f8Hzn/ADa7/wBzt/7gK/AGgD9/v+I5z/rF1/5mz/7y0f8AEc5/1i6/8zZ/95a/AGigD9/v+I5z/rF1/wCZs/8AvLXoH7J3/B5T/wANQftT/DT9mj/h3H/Yf/CxPiBo3hj+2/8Ahb/2n+z/ALffQ2v2jyf7Ij83y/N37N6btuNy5yP5wa9//wCCTv8AylN/Zp/7OA8G/wDp8s6AP7faKKKAPwB/4PnP+bXf+52/9wFfgDX7/f8AB85/za7/ANzt/wC4CvwBoAKKKKACvf8A/gk7/wApTf2af+zgPBv/AKfLOvAK9/8A+CTv/KU39mn/ALOA8G/+nyzoA/t9ooooA/AH/g+c/wCbXf8Audv/AHAV+ANf0ff8HlP7J37U/wC1B/wzj/wzR+zT8QPiJ/Yf/CX/ANt/8IL4NvtX/s/zv7E8nz/ssUnleZ5Uu3djd5T4ztOPxA/4dO/8FTf+kaf7QH/hm9c/+RaAPAKK9/8A+HTv/BU3/pGn+0B/4ZvXP/kWj/h07/wVN/6Rp/tAf+Gb1z/5FoA8Ar3/AP4JO/8AKU39mn/s4Dwb/wCnyzo/4dO/8FTf+kaf7QH/AIZvXP8A5Fr3D/gmT/wTJ/4KSeAv+Ckn7Pnjrx1/wT5+OGi6Jovxw8J3+s6zq3wn1i2tbC1h1i1kluJpZLYJFEiKzs7EKqqSSAKAP7DaKKKACiiigAooooAKKKKACiiigD//2Q==" class="marker" style="left:5.081mm; top:5.080mm; width:8.400mm; height:8.399mm;" /><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCAAyADIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD79/4Lnf8ABc7/AIcuf8Ku/wCMXf8AhZX/AAsr+2/+Z2/sb+zv7P8AsH/Tlc+d5n27/Y2+V/Fu+X4A/wCI5z/rF1/5mz/7y0f8Hzn/ADa7/wBzt/7gK/AGgD9/v+I5z/rF1/5mz/7y0f8AEc5/1i6/8zZ/95a/AGigD9/v+I5z/rF1/wCZs/8AvLXoH7J3/B5T/wANQftT/DT9mj/h3H/Yf/CxPiBo3hj+2/8Ahb/2n+z/ALffQ2v2jyf7Ij83y/N37N6btuNy5yP5wa9//wCCTv8AylN/Zp/7OA8G/wDp8s6AP7faKKKAPwB/4PnP+bXf+52/9wFfgDX7/f8AB85/za7/ANzt/wC4CvwBoAKKKKACvf8A/gk7/wApTf2af+zgPBv/AKfLOvAK9/8A+CTv/KU39mn/ALOA8G/+nyzoA/t9ooooA/AH/g+c/wCbXf8Audv/AHAV+ANf0ff8HlP7J37U/wC1B/wzj/wzR+zT8QPiJ/Yf/CX/ANt/8IL4NvtX/s/zv7E8nz/ssUnleZ5Uu3djd5T4ztOPxA/4dO/8FTf+kaf7QH/hm9c/+RaAPAKK9/8A+HTv/BU3/pGn+0B/4ZvXP/kWj/h07/wVN/6Rp/tAf+Gb1z/5FoA8Ar3/AP4JO/8AKU39mn/s4Dwb/wCnyzo/4dO/8FTf+kaf7QH/AIZvXP8A5Fr3D/gmT/wTJ/4KSeAv+Ckn7Pnjrx1/wT5+OGi6Jovxw8J3+s6zq3wn1i2tbC1h1i1kluJpZLYJFEiKzs7EKqqSSAKAP7DaKKKACiiigAooooAKKKKACiiigD//2Q==" class="marker" style="left:196.519mm; top:5.080mm; width:8.400mm; height:8.399mm;" /><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCAAyADIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD79/4Lnf8ABc7/AIcuf8Ku/wCMXf8AhZX/AAsr+2/+Z2/sb+zv7P8AsH/Tlc+d5n27/Y2+V/Fu+X4A/wCI5z/rF1/5mz/7y0f8Hzn/ADa7/wBzt/7gK/AGgD9/v+I5z/rF1/5mz/7y0f8AEc5/1i6/8zZ/95a/AGigD9/v+I5z/rF1/wCZs/8AvLXoH7J3/B5T/wANQftT/DT9mj/h3H/Yf/CxPiBo3hj+2/8Ahb/2n+z/ALffQ2v2jyf7Ij83y/N37N6btuNy5yP5wa9//wCCTv8AylN/Zp/7OA8G/wDp8s6AP7faKKKAPwB/4PnP+bXf+52/9wFfgDX7/f8AB85/za7/ANzt/wC4CvwBoAKKKKACvf8A/gk7/wApTf2af+zgPBv/AKfLOvAK9/8A+CTv/KU39mn/ALOA8G/+nyzoA/t9ooooA/AH/g+c/wCbXf8Audv/AHAV+ANf0ff8HlP7J37U/wC1B/wzj/wzR+zT8QPiJ/Yf/CX/ANt/8IL4NvtX/s/zv7E8nz/ssUnleZ5Uu3djd5T4ztOPxA/4dO/8FTf+kaf7QH/hm9c/+RaAPAKK9/8A+HTv/BU3/pGn+0B/4ZvXP/kWj/h07/wVN/6Rp/tAf+Gb1z/5FoA8Ar3/AP4JO/8AKU39mn/s4Dwb/wCnyzo/4dO/8FTf+kaf7QH/AIZvXP8A5Fr3D/gmT/wTJ/4KSeAv+Ckn7Pnjrx1/wT5+OGi6Jovxw8J3+s6zq3wn1i2tbC1h1i1kluJpZLYJFEiKzs7EKqqSSAKAP7DaKKKACiiigAooooAKKKKACiiigD//2Q==" class="marker" style="left:5.081mm; top:283.522mm; width:8.400mm; height:8.399mm;" /><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCAAyADIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD79/4Lnf8ABc7/AIcuf8Ku/wCMXf8AhZX/AAsr+2/+Z2/sb+zv7P8AsH/Tlc+d5n27/Y2+V/Fu+X4A/wCI5z/rF1/5mz/7y0f8Hzn/ADa7/wBzt/7gK/AGgD9/v+I5z/rF1/5mz/7y0f8AEc5/1i6/8zZ/95a/AGigD9/v+I5z/rF1/wCZs/8AvLXoH7J3/B5T/wANQftT/DT9mj/h3H/Yf/CxPiBo3hj+2/8Ahb/2n+z/ALffQ2v2jyf7Ij83y/N37N6btuNy5yP5wa9//wCCTv8AylN/Zp/7OA8G/wDp8s6AP7faKKKAPwB/4PnP+bXf+52/9wFfgDX7/f8AB85/za7/ANzt/wC4CvwBoAKKKKACvf8A/gk7/wApTf2af+zgPBv/AKfLOvAK9/8A+CTv/KU39mn/ALOA8G/+nyzoA/t9ooooA/AH/g+c/wCbXf8Audv/AHAV+ANf0ff8HlP7J37U/wC1B/wzj/wzR+zT8QPiJ/Yf/CX/ANt/8IL4NvtX/s/zv7E8nz/ssUnleZ5Uu3djd5T4ztOPxA/4dO/8FTf+kaf7QH/hm9c/+RaAPAKK9/8A+HTv/BU3/pGn+0B/4ZvXP/kWj/h07/wVN/6Rp/tAf+Gb1z/5FoA8Ar3/AP4JO/8AKU39mn/s4Dwb/wCnyzo/4dO/8FTf+kaf7QH/AIZvXP8A5Fr3D/gmT/wTJ/4KSeAv+Ckn7Pnjrx1/wT5+OGi6Jovxw8J3+s6zq3wn1i2tbC1h1i1kluJpZLYJFEiKzs7EKqqSSAKAP7DaKKKACiiigAooooAKKKKACiiigD//2Q==" class="marker" style="left:196.519mm; top:283.522mm; width:8.400mm; height:8.399mm;" />
+
+    <div class="header-box">
+      <h1>กระดาษคำตอบข้อสอบอัตนัย (อบรมการจำแนกพรรณไม้)</h1>
+    </div>
+
+    <div class="panel-box" style="left:18.629mm; top:39.792mm; width:49.960mm; height:86.018mm;"><div class="panel-title">รหัสผู้เข้าสอบ</div></div>
+    <div class="roll-write" style="left:22.948mm; top:47.412mm; width:5.758mm; height:5.080mm;"></div><div class="bubble" style="left:23.710mm; top:54.185mm; width:4.234mm; height:4.233mm;">0</div><div class="bubble" style="left:23.710mm; top:61.296mm; width:4.234mm; height:4.233mm;">1</div><div class="bubble" style="left:23.710mm; top:68.408mm; width:4.234mm; height:4.233mm;">2</div><div class="bubble" style="left:23.710mm; top:75.520mm; width:4.234mm; height:4.233mm;">3</div><div class="bubble" style="left:23.710mm; top:82.632mm; width:4.234mm; height:4.233mm;">4</div><div class="bubble" style="left:23.710mm; top:89.743mm; width:4.234mm; height:4.233mm;">5</div><div class="bubble" style="left:23.710mm; top:96.855mm; width:4.234mm; height:4.233mm;">6</div><div class="bubble" style="left:23.710mm; top:103.967mm; width:4.234mm; height:4.233mm;">7</div><div class="bubble" style="left:23.710mm; top:111.079mm; width:4.234mm; height:4.233mm;">8</div><div class="bubble" style="left:23.710mm; top:118.190mm; width:4.234mm; height:4.233mm;">9</div><div class="roll-write" style="left:30.569mm; top:47.412mm; width:5.758mm; height:5.080mm;"></div><div class="bubble" style="left:31.331mm; top:54.185mm; width:4.234mm; height:4.233mm;">0</div><div class="bubble" style="left:31.331mm; top:61.296mm; width:4.234mm; height:4.233mm;">1</div><div class="bubble" style="left:31.331mm; top:68.408mm; width:4.234mm; height:4.233mm;">2</div><div class="bubble" style="left:31.331mm; top:75.520mm; width:4.234mm; height:4.233mm;">3</div><div class="bubble" style="left:31.331mm; top:82.632mm; width:4.234mm; height:4.233mm;">4</div><div class="bubble" style="left:31.331mm; top:89.743mm; width:4.234mm; height:4.233mm;">5</div><div class="bubble" style="left:31.331mm; top:96.855mm; width:4.234mm; height:4.233mm;">6</div><div class="bubble" style="left:31.331mm; top:103.967mm; width:4.234mm; height:4.233mm;">7</div><div class="bubble" style="left:31.331mm; top:111.079mm; width:4.234mm; height:4.233mm;">8</div><div class="bubble" style="left:31.331mm; top:118.190mm; width:4.234mm; height:4.233mm;">9</div><div class="roll-write" style="left:37.343mm; top:47.412mm; width:5.758mm; height:5.080mm;"></div><div class="bubble" style="left:38.105mm; top:54.185mm; width:4.234mm; height:4.233mm;">0</div><div class="bubble" style="left:38.105mm; top:61.296mm; width:4.234mm; height:4.233mm;">1</div><div class="bubble" style="left:38.105mm; top:68.408mm; width:4.234mm; height:4.233mm;">2</div><div class="bubble" style="left:38.105mm; top:75.520mm; width:4.234mm; height:4.233mm;">3</div><div class="bubble" style="left:38.105mm; top:82.632mm; width:4.234mm; height:4.233mm;">4</div><div class="bubble" style="left:38.105mm; top:89.743mm; width:4.234mm; height:4.233mm;">5</div><div class="bubble" style="left:38.105mm; top:96.855mm; width:4.234mm; height:4.233mm;">6</div><div class="bubble" style="left:38.105mm; top:103.967mm; width:4.234mm; height:4.233mm;">7</div><div class="bubble" style="left:38.105mm; top:111.079mm; width:4.234mm; height:4.233mm;">8</div><div class="bubble" style="left:38.105mm; top:118.190mm; width:4.234mm; height:4.233mm;">9</div><div class="roll-write" style="left:44.964mm; top:47.412mm; width:5.758mm; height:5.080mm;"></div><div class="bubble" style="left:45.726mm; top:54.185mm; width:4.234mm; height:4.233mm;">0</div><div class="bubble" style="left:45.726mm; top:61.296mm; width:4.234mm; height:4.233mm;">1</div><div class="bubble" style="left:45.726mm; top:68.408mm; width:4.234mm; height:4.233mm;">2</div><div class="bubble" style="left:45.726mm; top:75.520mm; width:4.234mm; height:4.233mm;">3</div><div class="bubble" style="left:45.726mm; top:82.632mm; width:4.234mm; height:4.233mm;">4</div><div class="bubble" style="left:45.726mm; top:89.743mm; width:4.234mm; height:4.233mm;">5</div><div class="bubble" style="left:45.726mm; top:96.855mm; width:4.234mm; height:4.233mm;">6</div><div class="bubble" style="left:45.726mm; top:103.967mm; width:4.234mm; height:4.233mm;">7</div><div class="bubble" style="left:45.726mm; top:111.079mm; width:4.234mm; height:4.233mm;">8</div><div class="bubble" style="left:45.726mm; top:118.190mm; width:4.234mm; height:4.233mm;">9</div><div class="roll-write" style="left:52.077mm; top:47.412mm; width:5.758mm; height:5.080mm;"></div><div class="bubble" style="left:52.839mm; top:54.185mm; width:4.234mm; height:4.233mm;">0</div><div class="bubble" style="left:52.839mm; top:61.296mm; width:4.234mm; height:4.233mm;">1</div><div class="bubble" style="left:52.839mm; top:68.408mm; width:4.234mm; height:4.233mm;">2</div><div class="bubble" style="left:52.839mm; top:75.520mm; width:4.234mm; height:4.233mm;">3</div><div class="bubble" style="left:52.839mm; top:82.632mm; width:4.234mm; height:4.233mm;">4</div><div class="bubble" style="left:52.839mm; top:89.743mm; width:4.234mm; height:4.233mm;">5</div><div class="bubble" style="left:52.839mm; top:96.855mm; width:4.234mm; height:4.233mm;">6</div><div class="bubble" style="left:52.839mm; top:103.967mm; width:4.234mm; height:4.233mm;">7</div><div class="bubble" style="left:52.839mm; top:111.079mm; width:4.234mm; height:4.233mm;">8</div><div class="bubble" style="left:52.839mm; top:118.190mm; width:4.234mm; height:4.233mm;">9</div><div class="roll-write" style="left:59.190mm; top:47.412mm; width:5.758mm; height:5.080mm;"></div><div class="bubble" style="left:59.952mm; top:54.185mm; width:4.234mm; height:4.233mm;">0</div><div class="bubble" style="left:59.952mm; top:61.296mm; width:4.234mm; height:4.233mm;">1</div><div class="bubble" style="left:59.952mm; top:68.408mm; width:4.234mm; height:4.233mm;">2</div><div class="bubble" style="left:59.952mm; top:75.520mm; width:4.234mm; height:4.233mm;">3</div><div class="bubble" style="left:59.952mm; top:82.632mm; width:4.234mm; height:4.233mm;">4</div><div class="bubble" style="left:59.952mm; top:89.743mm; width:4.234mm; height:4.233mm;">5</div><div class="bubble" style="left:59.952mm; top:96.855mm; width:4.234mm; height:4.233mm;">6</div><div class="bubble" style="left:59.952mm; top:103.967mm; width:4.234mm; height:4.233mm;">7</div><div class="bubble" style="left:59.952mm; top:111.079mm; width:4.234mm; height:4.233mm;">8</div><div class="bubble" style="left:59.952mm; top:118.190mm; width:4.234mm; height:4.233mm;">9</div>
+
+    <div class="info-box">
+      <div>
+        <div class="field-line">ชื่อ - นามสกุล: <span class="dotted" style="width: 72%;"></span></div>
+        <div class="field-line">หน่วยงาน / รุ่นอบรม: <span class="dotted" style="width: 63%;"></span></div>
+        <div class="field-line">วันที่สอบ: <span class="dotted" style="width: 30%;"></span> &nbsp;&nbsp; ชุดข้อสอบ: <span class="dotted" style="width: 26%;"></span></div>
+      </div>
+      <div class="instructions">
+        <h2>คำชี้แจง</h2>
+        <ul><li>1. ฝนรหัสผู้เข้าสอบ 6 หลัก ด้วยดินสอ 2B ให้เต็มวงกลมและเขียนตัวเลขกำกับในช่องด้านบน</li><li>2. เขียนรหัสพรรณไม้และชื่อไม้ภาษาอังกฤษด้วยตัวบรรจงชัดเจน ในช่องตารางตามหมายเลขข้อ</li><li>3. ห้ามขีดเขียน พับ หรือทำให้มาร์กเกอร์สีดำทั้ง 4 มุมกระดาษเสียหาย</li></ul>
+      </div>
+    </div>
+
+    <div class="section-label" style="left:18.629mm; top:135.123mm;">ตอนที่ 2: ข้อสอบอัตนัย (เขียนตัวบรรจงให้ชัดเจนภายในช่อง)</div><table class="ocr-table" data-block="SubjectiveTable_1" style="left:18.629mm; top:142.235mm; width:172.742mm; height:132.075mm;"><colgroup><col style="width:9.80%"><col style="width:26.47%"><col style="width:63.73%"></colgroup><thead><tr style="height:10.160mm;"><th>ข้อที่</th><th>รหัสพรรณไม้</th><th>ชื่อไม้ภาษาอังกฤษ</th></tr></thead><tbody><tr style="height:12.192mm;"><td class="qno">1</td><td></td><td></td></tr><tr style="height:12.192mm;"><td class="qno">2</td><td></td><td></td></tr><tr style="height:12.192mm;"><td class="qno">3</td><td></td><td></td></tr><tr style="height:12.192mm;"><td class="qno">4</td><td></td><td></td></tr><tr style="height:12.192mm;"><td class="qno">5</td><td></td><td></td></tr><tr style="height:12.192mm;"><td class="qno">6</td><td></td><td></td></tr><tr style="height:12.192mm;"><td class="qno">7</td><td></td><td></td></tr><tr style="height:12.192mm;"><td class="qno">8</td><td></td><td></td></tr><tr style="height:12.192mm;"><td class="qno">9</td><td></td><td></td></tr><tr style="height:12.192mm;"><td class="qno">10</td><td></td><td></td></tr></tbody></table>
+
+    <div class="footer-note">สำหรับเจ้าหน้าที่: พิมพ์ขนาด A4 (Scale 100% / ไม่ย่อขยาย) เพื่อให้มาร์กเกอร์ตรงพิกัด</div>
+  </div>
+</body>
+</html>

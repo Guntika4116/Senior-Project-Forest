@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <!-- ตั้งค่า viewport เพื่อให้แสดงผลขนาดพอดีบนหน้าจอมือถือ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ส่งกระดาษคำตอบอัตนัย</title>
+  <style>
+    /* ตั้งค่าพื้นฐานให้เรียบง่าย อ่านง่าย บนมือถือ */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: #f4f4f4;
+      color: #111111;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* กรอบเนื้อหาหลัก จัดกึ่งกลางเมื่อเปิดบนจอใหญ่ */
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #d4d4d4;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    /* คลาสสำหรับซ่อนหน้าจอที่ไม่ได้เปิดอยู่ */
+    .hidden {
+      display: none !important;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin: 0 0 6px 0;
+    }
+
+    .subtitle {
+      margin: 0 0 18px 0;
+      color: #555555;
+      font-size: 0.95rem;
+    }
+
+    .helper {
+      margin: 4px 0 0 0;
+      font-size: 0.85rem;
+      color: #666666;
+    }
+
+    /* ปุ่มกดขนาดใหญ่ กดด้วยนิ้วบนมือถือได้ง่าย */
+    button {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #bdbdbd;
+      background-color: #ffffff;
+      color: #111111;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: #1b5e20;
+      border-color: #1b5e20;
+      color: #ffffff;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-row button {
+      flex: 1;
+    }
+
+    /* ส่วนตั้งค่าแบบพับเก็บได้ */
+    details {
+      margin-top: 16px;
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+      padding: 10px 12px;
+      background-color: #fafafa;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .field {
+      margin-top: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 16px; /* กัน iOS ซูมอัตโนมัติเวลาแตะพิมพ์ */
+      border: 1px solid #bdbdbd;
+      border-radius: 6px;
+      background-color: #ffffff;
+    }
+
+    /* กรอบกล้องสด อัตราส่วนตรงกับกระดาษ A4 (1240 x 1754) */
+    .camera-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1240 / 1754;
+      background-color: #000000;
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    #camera-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* เส้นประช่วยกะตำแหน่งกระดาษ */
+    .camera-guide {
+      position: absolute;
+      inset: 5%;
+      border: 2px dashed rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 8px;
+    }
+
+    .camera-guide-label {
+      background-color: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* รูปตัวอย่างหลังถ่าย */
+    #preview-img {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      background-color: #f4f4f4;
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+    }
+
+    /* กล่องข้อความแจ้งสถานะ / ข้อผิดพลาด */
+    .status-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+      background-color: #f9f9f9;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .error-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid #d32f2f;
+      border-radius: 6px;
+      background-color: #ffebee;
+      color: #b71c1c;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .meta-line {
+      margin: 0 0 12px 0;
+      font-size: 0.9rem;
+      color: #555555;
+    }
+
+    /* ตารางแสดงผลลัพธ์ OCR */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid #cccccc;
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f0f0f0;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ไฮไลต์สีเหลืองอ่อนสำหรับข้อที่ต้องตรวจทานหรือว่าง */
+    tr.review-row {
+      background-color: #fff9c4;
+    }
+
+    .code-cell {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+    }
+
+    .suggestion-text {
+      display: block;
+      margin-top: 3px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #795548;
+    }
+
+    /* กล่องแสดง JSON ดิบสำหรับ debug */
+    pre {
+      margin: 10px 0 0 0;
+      padding: 10px;
+      background-color: #ffffff;
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      max-height: 260px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ===============================================================
+         หน้า 1: หน้ารอ (#view-home)
+         =============================================================== -->
+    <section id="view-home">
+      <h1>ส่งกระดาษคำตอบอัตนัย</h1>
+      <p class="subtitle">ถ่ายจากกล้องมือถือเพื่ออ่านข้อมูลด้วย OCR</p>
+
+      <button type="button" id="btn-go-camera" class="btn-primary">
+        ส่งกระดาษคำตอบ
+      </button>
+
+      <!-- ส่วนตั้งค่า URL ของ Backend และจำนวนข้อ (พับเก็บไว้) -->
+      <details>
+        <summary>ตั้งค่าการเชื่อมต่อ</summary>
+
+        <div class="field">
+          <label for="api-url">OCR API URL</label>
+          <input type="text" id="api-url" placeholder="/api/ocr">
+          <p class="helper">ตัวอย่าง: http://localhost:8000/api/ocr หรือ https://your-domain/api/ocr</p>
+        </div>
+
+        <div class="field">
+          <label for="total-questions">จำนวนข้อทั้งหมด</label>
+          <input type="number" id="total-questions" min="1" max="50" value="10">
+        </div>
+      </details>
+    </section>
+
+    <!-- ===============================================================
+         หน้า 2: หน้ากล้อง (#view-camera)
+         =============================================================== -->
+    <section id="view-camera" class="hidden">
+      <div class="camera-box">
+        <video id="camera-video" autoplay playsinline muted></video>
+        <div class="camera-guide">
+          <span class="camera-guide-label">วางกระดาษให้อยู่ในกรอบ</span>
+        </div>
+      </div>
+
+      <!-- กล่องแจ้งเตือนจะแสดงเฉพาะตอนเปิดกล้องไม่สำเร็จ -->
+      <div id="camera-error" class="error-box hidden">
+        <div id="camera-error-text"></div>
+        <div class="btn-group" style="margin-top: 10px;">
+          <button type="button" id="btn-retry-camera">ลองเปิดกล้องใหม่</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-camera-back">กลับ</button>
+        <button type="button" id="btn-capture" class="btn-primary" disabled>ถ่ายรูป</button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         หน้า 3: หน้าตรวจภาพก่อนส่ง (#view-preview)
+         =============================================================== -->
+    <section id="view-preview" class="hidden">
+      <img id="preview-img" alt="ภาพกระดาษคำตอบที่ถ่ายไว้">
+
+      <div id="preview-status" class="status-box hidden"></div>
+      <div id="preview-error" class="error-box hidden"></div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-retake">ถ่ายใหม่</button>
+        <button type="button" id="btn-send" class="btn-primary">ส่งอ่านข้อมูล</button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         หน้า 4: หน้าแสดงผล (#view-result)
+         =============================================================== -->
+    <section id="view-result" class="hidden">
+      <h1>ผลลัพธ์ที่อ่านได้</h1>
+      <p id="result-meta" class="meta-line hidden"></p>
+
+      <!-- กรณีมีข้อมูลกลับมาแต่ไม่มี array items -->
+      <div id="result-notice" class="status-box hidden"></div>
+
+      <!-- ตารางแสดงผล OCR -->
+      <div id="result-table-wrap" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>ข้อที่</th>
+              <th>รหัสพรรณไม้</th>
+              <th>ชื่อไม้ภาษาอังกฤษ</th>
+              <th>สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="result-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- ข้อมูลดิบ JSON สำหรับช่วยตรวจสอบตอนพัฒนา -->
+      <details>
+        <summary>ดูข้อมูลดิบ (JSON)</summary>
+        <pre id="raw-json"></pre>
+      </details>
+
+      <div class="btn-row">
+        <button type="button" id="btn-result-home">กลับหน้าแรก</button>
+        <button type="button" id="btn-next-sheet" class="btn-primary">ถ่ายใบถัดไป</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =================================================================
+    // 1. ค่าตั้งต้นและตัวแปรหลัก
+    // =================================================================
+    const STORAGE_API_URL = 'ocr_api_url';
+    const STORAGE_TOTAL_Q = 'ocr_total_questions';
+
+    // ตัวแปรเก็บสตรีมกล้อง ไฟล์รูปที่จับได้ และ URL ชั่วคราวของรูป
+    let currentStream = null;
+    let capturedBlob = null;
+    let previewObjectUrl = null;
+
+    // ฟังก์ชันช่วยดึง element จาก id แบบสั้น
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    // แปลงรหัสสถานะจาก ocr_service.py เป็นข้อความภาษาไทย
+    const STATUS_LABELS = {
+      matched: 'ตรง',
+      empty: 'ว่าง',
+      not_in_list: 'ไม่พบในรายการ',
+      check_char: 'ควรตรวจสอบ',
+      ok: 'ปกติ'
+    };
+
+    // =================================================================
+    // 2. โหลดและบันทึกการตั้งค่าใน localStorage
+    // =================================================================
+    function loadSettings() {
+      const savedUrl = localStorage.getItem(STORAGE_API_URL);
+      const savedTotal = localStorage.getItem(STORAGE_TOTAL_Q);
+
+      el('api-url').value = savedUrl !== null ? savedUrl : '/api/ocr';
+      el('total-questions').value = savedTotal !== null ? savedTotal : '10';
+    }
+
+    function saveSettings() {
+      const apiUrl = el('api-url').value.trim() || '/api/ocr';
+      let totalQ = parseInt(el('total-questions').value, 10);
+      if (isNaN(totalQ) || totalQ < 1) totalQ = 1;
+      if (totalQ > 50) totalQ = 50;
+
+      localStorage.setItem(STORAGE_API_URL, apiUrl);
+      localStorage.setItem(STORAGE_TOTAL_Q, String(totalQ));
+    }
+
+    // =================================================================
+    // 3. การสลับหน้าจอทั้ง 4 หน้าด้วยคลาส .hidden
+    // =================================================================
+    function showView(viewId) {
+      const allViews = ['view-home', 'view-camera', 'view-preview', 'view-result'];
+      for (const id of allViews) {
+        if (id === viewId) {
+          el(id).classList.remove('hidden');
+        } else {
+          el(id).classList.add('hidden');
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // =================================================================
+    // 4. การจัดการกล้องสด (เปิด / ปิด / ถ่ายรูป)
+    // =================================================================
+    function stopCamera() {
+      if (currentStream) {
+        // ปิดทุก track ของกล้องเพื่อคืนทรัพยากรให้มือถือ
+        currentStream.getTracks().forEach((track) => track.stop());
+        currentStream = null;
+      }
+      const video = el('camera-video');
+      video.srcObject = null;
+      el('btn-capture').disabled = true;
+    }
+
+    function revokePreviewUrl() {
+      if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+      }
+    }
+
+    async function openCamera() {
+      stopCamera();
+      el('camera-error').classList.add('hidden');
+      el('btn-capture').disabled = true;
+
+      // เช็กว่าเบราว์เซอร์เปิดใช้ API กล้องได้หรือไม่
+      // ปกติถ้าเปิดผ่าน http:// ที่ไม่ใช่ localhost กล้องจะถูกบล็อก
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        el('camera-error-text').textContent =
+          'เปิดกล้องไม่ได้: กรุณาเปิดเว็บนี้ผ่าน HTTPS หรือ localhost และใช้เบราว์เซอร์รุ่นใหม่';
+        el('camera-error').classList.remove('hidden');
+        return;
+      }
+
+      try {
+        currentStream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: 'environment' }, // เลือกกล้องหลังเป็นหลัก
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
+          },
+          audio: false
+        });
+
+        const video = el('camera-video');
+        video.srcObject = currentStream;
+
+        // รอให้ภาพจากกล้องพร้อมก่อนค่อยเปิดปุ่ม "ถ่ายรูป"
+        await video.play();
+        if (video.videoWidth > 0) {
+          el('btn-capture').disabled = false;
+        } else {
+          video.onloadedmetadata = () => {
+            el('btn-capture').disabled = false;
+          };
+        }
+      } catch (err) {
+        let msg = 'เปิดกล้องไม่สำเร็จ กรุณาตรวจสอบสิทธิ์การใช้กล้องแล้วลองใหม่';
+        if (err.name === 'NotAllowedError') {
+          msg = 'ยังไม่ได้รับอนุญาตให้ใช้กล้อง กรุณากดอนุญาตกล้องในการตั้งค่าเบราว์เซอร์';
+        } else if (err.name === 'NotFoundError') {
+          msg = 'ไม่พบกล้องบนอุปกรณ์นี้';
+        }
+        el('camera-error-text').textContent = msg;
+        el('camera-error').classList.remove('hidden');
+      }
+    }
+
+    function capturePhoto() {
+      const video = el('camera-video');
+      if (!currentStream || video.videoWidth === 0) {
+        return;
+      }
+
+      // คำนวณขนาดภาพ: ถ้ายาวกว้างเกิน 1280px ให้ย่อตามสัดส่วน
+      const maxWidth = 1280;
+      let targetW = video.videoWidth;
+      let targetH = video.videoHeight;
+      if (targetW > maxWidth) {
+        const scale = maxWidth / targetW;
+        targetW = maxWidth;
+        targetH = Math.round(targetH * scale);
+      }
+
+      // วาดเฟรมปัจจุบันจากกล้องลง canvas ที่ซ่อนอยู่
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, targetW, targetH);
+
+      // แปลงภาพเป็นไฟล์ JPEG Blob คุณภาพ 0.85
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          return;
+        }
+
+        // ปิดกล้องทันทีหลังถ่ายเสร็จ
+        stopCamera();
+
+        // ล้าง URL รูปเก่าออกก่อนสร้างอันใหม่
+        revokePreviewUrl();
+        capturedBlob = blob;
+        previewObjectUrl = URL.createObjectURL(blob);
+
+        el('preview-img').src = previewObjectUrl;
+        el('preview-status').classList.add('hidden');
+        el('preview-error').classList.add('hidden');
+        showView('view-preview');
+      }, 'image/jpeg', 0.85);
+    }
+
+    // =================================================================
+    // 5. ส่งภาพไปยัง Backend OCR API
+    // =================================================================
+    async function sendToOcrApi() {
+      if (!capturedBlob) {
+        return;
+      }
+
+      const apiUrl = el('api-url').value.trim() || '/api/ocr';
+      let totalQ = parseInt(el('total-questions').value, 10);
+      if (isNaN(totalQ) || totalQ < 1) totalQ = 10;
+
+      // ปิดปุ่มชั่วคราวระหว่างกำลังส่ง
+      el('btn-send').disabled = true;
+      el('btn-retake').disabled = true;
+      el('preview-error').classList.add('hidden');
+
+      const statusBox = el('preview-status');
+      statusBox.textContent = 'กำลังส่งภาพและอ่านข้อมูล...';
+      statusBox.classList.remove('hidden');
+
+      // เตรียมข้อมูลแบบ FormData ส่งให้ Backend
+      const formData = new FormData();
+      formData.append('file', capturedBlob, 'sheet.jpg');
+      formData.append('total_questions', String(totalQ));
+
+      try {
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          body: formData
+        });
+
+        // อ่านข้อความดิบก่อน เพื่อกันกรณีเซิร์ฟเวอร์ตอบกลับไม่ใช่ JSON
+        const rawText = await response.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          data = null;
+        }
+
+        if (!response.ok) {
+          const detail = data && data.message ? data.message : rawText.slice(0, 300);
+          throw new Error(`เซิร์ฟเวอร์ตอบกลับผิดพลาด (HTTP ${response.status})\n${detail}`);
+        }
+
+        if (!data) {
+          throw new Error(`รูปแบบข้อมูลที่ตอบกลับไม่ใช่ JSON:\n${rawText.slice(0, 300)}`);
+        }
+
+        if (data.ok === false) {
+          throw new Error(data.message || data.error || 'OCR อ่านข้อมูลไม่สำเร็จ');
+        }
+
+        renderResult(data);
+        showView('view-result');
+      } catch (err) {
+        const errorBox = el('preview-error');
+        errorBox.textContent = err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์';
+        errorBox.classList.remove('hidden');
+      } finally {
+        statusBox.classList.add('hidden');
+        el('btn-send').disabled = false;
+        el('btn-retake').disabled = false;
+      }
+    }
+
+    // =================================================================
+    // 6. แสดงผลลัพธ์จาก JSON ในหน้า #view-result
+    //    ใช้ textContent เสมอเพื่อป้องกัน XSS จากข้อความ OCR
+    // =================================================================
+    function renderResult(data) {
+      // แสดง JSON ดิบในส่วนพับเก็บได้
+      el('raw-json').textContent = JSON.stringify(data, null, 2);
+
+      // แสดงเวลาที่ใช้ถ้ามีฟิลด์ seconds
+      const metaLine = el('result-meta');
+      if (typeof data.seconds === 'number') {
+        metaLine.textContent = `เวลาที่ใช้: ${data.seconds} วินาที`;
+        metaLine.classList.remove('hidden');
+      } else {
+        metaLine.classList.add('hidden');
+      }
+
+      const noticeBox = el('result-notice');
+      const tableWrap = el('result-table-wrap');
+      const tbody = el('result-tbody');
+
+      // ล้างตารางเก่าออกก่อน
+      tbody.textContent = '';
+
+      if (Array.isArray(data.items) && data.items.length > 0) {
+        noticeBox.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+
+        data.items.forEach((item) => {
+          const tr = document.createElement('tr');
+          if (item.needs_review === true || item.status === 'empty') {
+            tr.className = 'review-row';
+          }
+
+          // คอลัมน์ 1: ข้อที่
+          const tdNo = document.createElement('td');
+          tdNo.textContent = item.no !== undefined ? String(item.no) : '-';
+
+          // คอลัมน์ 2: รหัสพรรณไม้ (+ คำแนะนำใกล้เคียงถ้ามี)
+          const tdCode = document.createElement('td');
+          tdCode.className = 'code-cell';
+          tdCode.textContent = item.code ? String(item.code) : '-';
+
+          if (Array.isArray(item.suggestions) && item.suggestions.length > 0) {
+            const sug = document.createElement('span');
+            sug.className = 'suggestion-text';
+            sug.textContent = `ใกล้เคียง: ${item.suggestions.join(', ')}`;
+            tdCode.appendChild(sug);
+          }
+
+          // คอลัมน์ 3: ชื่อไม้ภาษาอังกฤษ
+          const tdName = document.createElement('td');
+          tdName.textContent = item.tree_name ? String(item.tree_name) : '-';
+
+          // คอลัมน์ 4: สถานะ
+          const tdStatus = document.createElement('td');
+          const statusKey = item.status || '';
+          tdStatus.textContent = STATUS_LABELS[statusKey] || statusKey || '-';
+
+          tr.append(tdNo, tdCode, tdName, tdStatus);
+          tbody.appendChild(tr);
+        });
+      } else {
+        // กรณี JSON ไม่มี items หรือมีเฉพาะ raw_output
+        tableWrap.classList.add('hidden');
+        const fallbackText = data.raw_output
+          ? String(data.raw_output)
+          : 'ได้รับข้อมูลจากเซิร์ฟเวอร์แล้ว แต่ไม่พบรายการคำตอบ (items)';
+        noticeBox.textContent = fallbackText;
+        noticeBox.classList.remove('hidden');
+      }
+    }
+
+    // =================================================================
+    // 7. ผูกการทำงานกับปุ่มต่าง ๆ
+    // =================================================================
+    function init() {
+      loadSettings();
+
+      el('api-url').addEventListener('change', saveSettings);
+      el('total-questions').addEventListener('change', saveSettings);
+
+      // หน้า 1: หน้ารอ
+      el('btn-go-camera').addEventListener('click', () => {
+        showView('view-camera');
+        openCamera();
+      });
+
+      // หน้า 2: หน้ากล้อง
+      el('btn-retry-camera').addEventListener('click', openCamera);
+      el('btn-camera-back').addEventListener('click', () => {
+        stopCamera();
+        showView('view-home');
+      });
+      el('btn-capture').addEventListener('click', capturePhoto);
+
+      // หน้า 3: หน้าตรวจภาพก่อนส่ง
+      el('btn-retake').addEventListener('click', () => {
+        revokePreviewUrl();
+        capturedBlob = null;
+        showView('view-camera');
+        openCamera();
+      });
+      el('btn-send').addEventListener('click', sendToOcrApi);
+
+      // หน้า 4: หน้าแสดงผล
+      el('btn-next-sheet').addEventListener('click', () => {
+        revokePreviewUrl();
+        capturedBlob = null;
+        showView('view-camera');
+        openCamera();
+      });
+      el('btn-result-home').addEventListener('click', () => {
+        revokePreviewUrl();
+        capturedBlob = null;
+        showView('view-home');
+      });
+
+      // ปิดกล้องและคืนหน่วยความจำอัตโนมัติเมื่อออกจากหน้าเว็บ
+      window.addEventListener('pagehide', () => {
+        stopCamera();
+        revokePreviewUrl();
+      });
+      window.addEventListener('beforeunload', () => {
+        stopCamera();
+        revokePreviewUrl();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
