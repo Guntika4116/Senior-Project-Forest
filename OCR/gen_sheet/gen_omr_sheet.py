@@ -35,9 +35,9 @@ Q_ROW_GAP = 50                        # ระยะห่างระหว่�
 Q_CHOICE_GAP = 40                     # ระยะห่างระหว่างตัวเลือกในข้อเดียวกัน (แนวนอน)
 
 # ---------------------------------------------------------------------------
-# 2) วาด marker เดี่ยว (omr_marker.jpg) — ใช้ pattern สี่เหลี่ยมทึบขอบดำ ให้ตรวจจับง่าย
+# 2) วาด marker เดี่ยว (marker.jpg) — ใช้ pattern สี่เหลี่ยมทึบขอบดำ ให้ตรวจจับง่าย
 # ---------------------------------------------------------------------------
-def make_marker_file(path="omr_marker.jpg"):
+def make_marker_file(path="marker.jpg"):
     m = Image.new("L", (MARKER_SIZE, MARKER_SIZE), 255)
     d = ImageDraw.Draw(m)
     d.rectangle([4, 4, MARKER_SIZE - 4, MARKER_SIZE - 4], fill=0)
@@ -160,7 +160,7 @@ def build_template(field_blocks):
             {
                 "name": "CropOnMarkers",
                 "options": {
-                    "relativePath": "omr_marker.jpg",
+                    "relativePath": "marker.jpg",
                     "sheetToMarkerWidthRatio": round(PAGE_W / MARKER_SIZE, 1),
                 },
             }
@@ -171,10 +171,10 @@ def build_template(field_blocks):
 
 
 if __name__ == "__main__":
-    make_marker_file("omr_marker.jpg")
+    make_marker_file("marker.jpg")
     sheet_img, blocks = build_sheet()
-    sheet_img.save("answer_sheet.png")
+    sheet_img.save("omr_answer_sheet.png")
     template = build_template(blocks)
     with open("template.json", "w", encoding="utf-8") as f:
         json.dump(template, f, ensure_ascii=False, indent=2)
-    print("สร้างไฟล์เสร็จแล้ว: answer_sheet.png, omr_marker.jpg, template.json")
+    print("สร้างไฟล์เสร็จแล้ว: omr_answer_sheet.png, marker.jpg, template.json")

@@ -22,78 +22,78 @@
     "Roll1": {
       "fieldType": "QTYPE_INT",
       "origin": [
-        140,
-        320
+        170,
+        350
       ],
       "fieldLabels": [
         "roll1"
       ],
-      "bubblesGap": 42,
+      "bubblesGap": 40,
       "labelsGap": 0,
       "direction": "vertical"
     },
     "Roll2": {
       "fieldType": "QTYPE_INT",
       "origin": [
-        185,
-        320
+        210,
+        350
       ],
       "fieldLabels": [
         "roll2"
       ],
-      "bubblesGap": 42,
+      "bubblesGap": 40,
       "labelsGap": 0,
       "direction": "vertical"
     },
     "Roll3": {
       "fieldType": "QTYPE_INT",
       "origin": [
-        225,
-        320
+        250,
+        350
       ],
       "fieldLabels": [
         "roll3"
       ],
-      "bubblesGap": 42,
+      "bubblesGap": 40,
       "labelsGap": 0,
       "direction": "vertical"
     },
     "Roll4": {
       "fieldType": "QTYPE_INT",
       "origin": [
-        270,
-        320
+        290,
+        350
       ],
       "fieldLabels": [
         "roll4"
       ],
-      "bubblesGap": 42,
+      "bubblesGap": 40,
       "labelsGap": 0,
       "direction": "vertical"
     },
     "Roll5": {
       "fieldType": "QTYPE_INT",
       "origin": [
-        312,
-        320
+        330,
+        350
       ],
       "fieldLabels": [
         "roll5"
       ],
-      "bubblesGap": 42,
+      "bubblesGap": 40,
       "labelsGap": 0,
       "direction": "vertical"
     },
     "Roll6": {
       "fieldType": "QTYPE_INT",
       "origin": [
-        354,
-        320
+        370,
+        350
       ],
       "fieldLabels": [
         "roll6"
       ],
-      "bubblesGap": 42,
+      "bubblesGap": 40,
       "labelsGap": 0,
       "direction": "vertical"
     }
@@ -119,6 +119,12 @@
         "ข้อที่",
         "รหัสพรรณไม้",
         "ชื่อไม้ภาษาอังกฤษ"
+      ],
+      "headerHeight": 60,
+      "columnWidths": [
+        100,
+        320,
+        600
       ]
     }
   },
@@ -127,7 +133,8 @@
       "name": "CropOnMarkers",
       "options": {
         "relativePath": "marker.jpg",
-        "sheetToMarkerWidthRatio": 25
+        "sheetToMarkerWidthRatio": 24.8,
+        "markerMargin": 25
       }
     }
   ],
